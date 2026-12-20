@@ -1,5 +1,5 @@
 -- 产品表（与 app/models/product.py 中的 Product 模型保持一致，修改任意一方都要同步另一方）
--- 执行方式：mysql -u root -p fullstack_project < sql/002_create_product.sql
+-- 执行方式：mysql -u root -p dev < sql/002_create_product.sql
 SET NAMES utf8mb4;
 
 CREATE TABLE IF NOT EXISTS `product` (

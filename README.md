@@ -56,8 +56,8 @@
 
 ```bash
 mysql -u root -p < sql/001_create_database.sql
-mysql -u root -p fullstack_project < sql/002_create_product.sql
-mysql -u root -p fullstack_project < sql/003_init_product_data.sql   # 初始数据，可选
+mysql -u root -p dev < sql/002_create_product.sql
+mysql -u root -p dev < sql/003_init_product_data.sql   # 初始数据，可选
 ```
 
 脚本文件是 UTF-8 编码，并且开头都带有 `SET NAMES utf8mb4`，所以在任何客户端默认字符集下执行都不会出现中文乱码。
@@ -83,6 +83,14 @@ uv run uvicorn app.main:app --reload
 ```
 
 启动后打开 <http://127.0.0.1:8000/docs> 可以看到自动生成的接口文档，并能直接调试。
+
+Windows 下如果发现改了代码接口没有更新，说明 uvicorn 自带的 `--reload` 在当前环境失效了：它在 Windows 上靠给子进程发 Ctrl+C 来重启，部分环境下子进程收不到这个信号，重载会一直卡住。这时改用 `watchfiles` 负责重载，效果相同：
+
+```bash
+uv run watchfiles --filter python --sigint-timeout 2 ".venv\Scripts\python.exe -m uvicorn app.main:app --port 8000" app
+```
+
+两种方式都只监听 `.py` 文件，修改 `.env` 后需要手动重启服务。
 
 ## 接口列表
 

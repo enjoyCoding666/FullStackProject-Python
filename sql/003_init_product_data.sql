@@ -1,5 +1,5 @@
 -- 初始化产品数据（演示用，可按需执行）
--- 执行方式：mysql -u root -p fullstack_project < sql/003_init_product_data.sql
+-- 执行方式：mysql -u root -p dev < sql/003_init_product_data.sql
 SET NAMES utf8mb4;
 
 INSERT INTO `product` (`id`, `name`, `remark`, `status`) VALUES

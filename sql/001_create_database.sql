@@ -5,6 +5,6 @@
 -- 所以每个脚本开头都用 SET NAMES 声明字符集，否则中文会被写成乱码
 SET NAMES utf8mb4;
 
-CREATE DATABASE IF NOT EXISTS `fullstack_project`
+CREATE DATABASE IF NOT EXISTS `dev`
     DEFAULT CHARACTER SET utf8mb4
     COLLATE utf8mb4_general_ci;

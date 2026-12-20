@@ -30,9 +30,7 @@ class Settings(BaseSettings):
 
     # ---------- 数据库 ----------
     # 本地开发的默认值，实际环境请通过 .env 或环境变量覆盖
-    DATABASE_URL: str = (
-        "mysql+aiomysql://root:123456@localhost:3306/fullstack_project?charset=utf8mb4"
-    )
+    DATABASE_URL: str = "mysql+aiomysql://root:123456@localhost:3306/dev?charset=utf8mb4"
     DB_ECHO: bool = False
     DB_POOL_SIZE: int = 10
     DB_MAX_OVERFLOW: int = 20
