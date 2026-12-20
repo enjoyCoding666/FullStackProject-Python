@@ -1,0 +1,77 @@
+[project]
+name = "fullstack-project"
+version = "0.1.0"
+description = "全栈项目的后端服务：基于 FastAPI + SQLAlchemy 的增删改查接口"
+readme = "README.md"
+requires-python = ">=3.11"
+# 版本下限为实际验证过的版本；精确版本以 uv.lock 为准
+dependencies = [
+    "aiomysql>=0.3.0",
+    # MySQL 8 默认使用 caching_sha2_password 认证，aiomysql 依赖它来完成握手
+    "cryptography>=42.0.0",
+    "fastapi>=0.168.0",
+    "pydantic>=2.14.0",
+    "pydantic-settings>=2.16.0",
+    # 代码使用了 2.1 的 Select 泛型写法，2.0 下类型检查无法通过
+    "sqlalchemy[asyncio]>=2.1.0",
+    "uvicorn[standard]>=0.58.0",
+]
+
+[dependency-groups]
+dev = [
+    "aiosqlite>=0.22.0",
+    "httpx>=0.29.0",
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.0",
+]
+
+[tool.uv]
+# 这是一个服务端应用而不是类库：不需要把项目自身安装成包，
+# 所有命令都在项目根目录执行，app 包通过当前目录导入
+package = false
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle 错误
+    "W",   # pycodestyle 警告
+    "F",   # pyflakes
+    "I",   # import 排序
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "C4",  # flake8-comprehensions
+    "SIM", # flake8-simplify
+    "RUF", # ruff 自带规则
+]
+ignore = [
+    # 中文注释、文案里使用全角标点是正确写法，不属于"易混淆字符"
+    "RUF001",
+    "RUF002",
+    "RUF003",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+[tool.ruff.lint.per-file-ignores]
+# SQLAlchemy 约定用类属性字典 / 元组来声明 __table_args__，而它的类型存根不允许标注 ClassVar
+"app/models/*" = ["RUF012"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-ra --strict-markers"
+filterwarnings = ["error"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["app", "tests"]
