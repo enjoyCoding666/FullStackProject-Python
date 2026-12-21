@@ -38,6 +38,7 @@ class ProductCRUD(CRUDBase[Product, ProductCreate, ProductUpdate]):
         size: int,
         status: int | None = None,
         keyword: str | None = None,
+        remark: str | None = None,
     ) -> tuple[Sequence[Product], int]:
         """按条件分页查询，结果按 id 升序。"""
         conditions: list[ColumnElement[bool]] = []
@@ -45,5 +46,7 @@ class ProductCRUD(CRUDBase[Product, ProductCreate, ProductUpdate]):
             conditions.append(Product.status == status)
         if keyword:
             conditions.append(Product.name.like(f"%{_escape_like(keyword)}%", escape="\\"))
+        if remark:
+            conditions.append(Product.remark.like(f"%{_escape_like(remark)}%", escape="\\"))
         stmt = select(Product).where(*conditions).order_by(Product.id)
         return await self.paginate(db, stmt, page=page, size=size)

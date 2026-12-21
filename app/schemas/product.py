@@ -39,6 +39,7 @@ class ProductListQuery(BaseSchema):
     size: int = Field(default=10, ge=1, le=100, description="每页条数，1~100")
     status: ProductStatus | None = Field(default=None, description="按状态筛选：1-启用，0-禁用")
     keyword: str | None = Field(default=None, max_length=64, description="按产品名称模糊搜索")
+    remark: str | None = Field(default=None, max_length=255, description="按备注关键词模糊搜索")
 
 
 class ProductPublic(BaseSchema):

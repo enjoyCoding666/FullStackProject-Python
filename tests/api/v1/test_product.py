@@ -55,6 +55,29 @@ async def test_list_products_keyword_is_matched_literally(client: AsyncClient) -
     assert response.json()["total"] == 0
 
 
+async def test_list_products_filter_by_remark(client: AsyncClient) -> None:
+    response = await client.get(PRODUCTS, params={"remark": "蓝牙"})
+
+    assert response.status_code == 200
+    assert [item["name"] for item in response.json()["items"]] == ["桌面音箱"]
+
+
+async def test_list_products_filter_by_name_and_remark(client: AsyncClient) -> None:
+    """名称和备注同时筛选时，两个条件需要同时满足。"""
+    response = await client.get(PRODUCTS, params={"keyword": "鼠标", "remark": "蓝牙"})
+
+    assert response.status_code == 200
+    assert response.json()["total"] == 0
+
+
+async def test_list_products_remark_is_matched_literally(client: AsyncClient) -> None:
+    """用户输入的 % 不应当被当作通配符。"""
+    response = await client.get(PRODUCTS, params={"remark": "%"})
+
+    assert response.status_code == 200
+    assert response.json()["total"] == 0
+
+
 async def test_list_products_rejects_invalid_page(client: AsyncClient) -> None:
     response = await client.get(PRODUCTS, params={"page": 0})
 

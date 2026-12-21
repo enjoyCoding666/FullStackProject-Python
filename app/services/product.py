@@ -37,6 +37,7 @@ class ProductService:
             size=query.size,
             status=query.status,
             keyword=query.keyword,
+            remark=query.remark,
         )
 
     async def create_product(self, db: AsyncSession, data: ProductCreate) -> Product:

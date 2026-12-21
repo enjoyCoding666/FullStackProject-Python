@@ -113,6 +113,7 @@ uv run watchfiles --filter python --sigint-timeout 2 ".venv\Scripts\python.exe -
 | size | 否 | 10 | 每页条数，1~100 |
 | status | 否 | - | 按状态筛选：1-启用，0-禁用 |
 | keyword | 否 | - | 按产品名称模糊搜索 |
+| remark | 否 | - | 按备注关键词模糊搜索 |
 
 ### 请求体
 

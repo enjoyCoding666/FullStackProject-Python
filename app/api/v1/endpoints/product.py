@@ -28,7 +28,7 @@ async def list_products(
     service: ProductServiceDep,
     query: Annotated[ProductListQuery, Query()],
 ) -> Page[ProductPublic]:
-    """支持按状态筛选、按名称模糊搜索。"""
+    """支持按状态筛选、按名称或备注关键词模糊搜索。"""
     items, total = await service.list_products(db, query)
     return Page(
         items=[ProductPublic.model_validate(item) for item in items],
